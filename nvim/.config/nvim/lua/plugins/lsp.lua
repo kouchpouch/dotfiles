@@ -38,9 +38,13 @@ return {
 				"laravel_lsp",
 				"tailwindcss",
 				"qmlls",
-				"fortls"
+				"fortls",
 			},
 		}
+		vim.lsp.config("*", {
+			capabilities = capabilities
+		})
+
 	-- Removes the 'undefined global "vim" error'
 		vim.lsp.config("lua_ls", {
 			settings = {
@@ -101,11 +105,16 @@ return {
 	})
 
 	vim.lsp.config('clangd', {
+		cmd = {
+			"/usr/bin/clangd",
+			-- Instructs clangd to query your local compiler for valid header inclusion trees
+			"--query-driver=/usr/bin/gcc,/usr/bin/clang",
+			"--background-index",
+		},
 		init_options = {
-			-- This disables C++.
 			fallbackFlags = { "-xc" },
 		},
-	capabilities = require('cmp_nvim_lsp').default_capabilities()
+	capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
 	})
 	vim.lsp.enable('clangd')
 
