@@ -12,6 +12,18 @@ vim.cmd("set guicursor=a:blinkon5-blinkwait5-blinkoff5")
 -- Set tabs to 4 spaces
 vim.cmd("set tabstop=4")
 vim.cmd("set shiftwidth=4")
+vim.cmd("set softtabstop=4")
+vim.cmd("set expandtab")
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "*",
+  callback = function()
+    vim.opt_local.tabstop = 4
+    vim.opt_local.shiftwidth = 4
+    vim.opt_local.softtabstop = 4
+    vim.opt_local.expandtab = true
+  end,
+})
 
 -- Scroll offset, how many lines of buffer space until a scroll happens.
 vim.cmd("set scrolloff=10")
