@@ -112,7 +112,7 @@ return {
 			"--background-index",
 		},
 		init_options = {
-			fallbackFlags = { "-xc" },
+--			fallbackFlags = { "-xc" },
 		},
 	capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
 	})
@@ -142,6 +142,14 @@ return {
 	capabilities = require('cmp_nvim_lsp').default_capabilities()
 	})
 	vim.lsp.enable('intelephense')
+
+
+	local arduino_capabilities = require('cmp_nvim_lsp').default_capabilities()
+    arduino_capabilities.textDocument.completion.completionItem.insertReplaceSupport = false
+    vim.lsp.config("arduino_language_server", {
+        capabilities = arduino_capabilities,
+    })
+    vim.lsp.enable("arduino_language_server")
 
 --	vim.lsp.config('<YOUR_LSP_SERVER>', {
 --	capabilities = require('cmp_nvim_lsp').default_capabilities()
