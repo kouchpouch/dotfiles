@@ -3,7 +3,8 @@ hl.window_rule({
 	match = {
 		fullscreen_state_internal = 1, -- If maximized
 	},
-	border_color = "rgb(04a5e5)" -- #04a5e5
+	border_color = "rgba(6c6f85ff)",
+    border_size = 3;
 })
 
 hl.window_rule({
