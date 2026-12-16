@@ -240,7 +240,7 @@ end
 
 local function zoom_reset()
 	zoom_increment = 0.1
-	hl.config({ cursor = { zoom_factor = 0.99 } }) -- Not sure why, but setting back to 1 causes flickering
+	hl.config({ cursor = { zoom_factor = 1 } })
 end
 
 hl.bind(MainMod .. " + EQUAL", zoom_in)
