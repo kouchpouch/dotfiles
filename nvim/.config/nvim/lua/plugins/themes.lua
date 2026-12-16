@@ -1,9 +1,13 @@
 return {
+    {
+       "slugbyte/lackluster.nvim",
+    },
+    {
+        "rose-pine/neovim",
+        name = "rose-pine"
+    },
 	{
 		"vague-theme/vague.nvim",
-	},
-	{
-		"catppuccin/nvim", name = "catppuccin",
 	},
 	{
 		"mofiqul/vscode.nvim"
@@ -13,13 +17,5 @@ return {
 	},
 	{
 		"folke/tokyonight.nvim",
-	},
-	{
-		"savq/melange-nvim",
-	},
-	{
-		"bluz71/vim-nightfly-colors",
-		name = "nightfly",
-		lazy = false,
 	},
 }
