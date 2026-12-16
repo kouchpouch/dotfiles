@@ -1,25 +1,22 @@
 local TS = require("custom_mods.switcher")
 
 local themes = {
-	"nightfly",
-	"lunaperche",
-	"tokyonight-night",
     "vague",
+	"tokyonight-night",
+	"lunaperche",
 	"modus",
 	"lunaperche",
 }
 
 local l_themes = {
-	"nightfly",
+	"auto",
+	"tokyonight",
 	"tomorrow_night",
-	"tokyonight",
-	"tokyonight",
 	"modus",
 	"modus",
 }
 
 local bg = {
-	"dark",
 	"dark",
 	"dark",
 	"dark",
@@ -81,7 +78,7 @@ end)
 vim.keymap.set('n', '<leader>t5', function ()
 	change_theme(5)
 end)
-vim.keymap.set('n', '<leader>t6', function ()
-	change_theme(6)
-end)
+--vim.keymap.set('n', '<leader>t6', function ()
+--	change_theme(6)
+--end)
 
