@@ -35,3 +35,6 @@ add-zsh-hook precmd vcs_info
 setopt PROMPT_SUBST
 # PROMPT='%F{#5277C3}%n@%m%f:%F{#7EBAE4}%~%f%F{#F1641F}${vcs_info_msg_0_}%f$ '
 PROMPT='%F{#5277C3}%n@%m%f:%F{#7EBAE4}%~%f${vcs_info_msg_0_}$ '
+
+# If alias file exists, import it.
+[[ -f ~/.zsh_aliases ]] && source ~/.zsh_aliases
