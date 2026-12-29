@@ -41,7 +41,7 @@ hl.config({
         gaps_in  = 2,
         gaps_out = 2,
 
-        border_size = 2,
+        border_size = 1,
 
         col = {
             active_border = "rgba(6c6f85ff)", -- #6c6f85
@@ -226,34 +226,6 @@ for i = 1, 10 do
     hl.bind(MainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-local max_zoom = 10.0
-local zoom_increment = 0.2
-
-local function zoom_in()
-	local current = hl.get_config("cursor.zoom_factor")
-	zoom_increment = zoom_increment * 2
-	if current + zoom_increment < max_zoom then
-		current = current + zoom_increment;
-	end
-	hl.config({ cursor = { zoom_factor = current } })
-end
-
-local function zoom_reset()
-	zoom_increment = 0.1
-	hl.config({ cursor = { zoom_factor = 1 } })
-end
-
-hl.bind(MainMod .. " + EQUAL", zoom_in)
-hl.bind(MainMod .. " + MINUS", zoom_reset)
-
--- Example special workspace (scratchpad)
---hl.bind(MainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
---hl.bind(MainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-
--- Scroll through existing workspaces with MainMod + scroll
---hl.bind(MainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
---hl.bind(MainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
-
 -- Move/resize windows with MainMod + LMB/RMB and dragging
 hl.bind(MainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(MainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
@@ -287,68 +259,8 @@ hl.bind("CTRL + SHIFT + 1", hl.dsp.exec_cmd("hyprshot -m output -m DP-1 -o /home
 
 ---- WINDOWS AND WORKSPACES ----
 
---hl.dsp.workspace.move({
---	workspace = 1,
---	monitor = "DP-1"
---})
---
---hl.dsp.workspace.move({
---	workspace = 2,
---	monitor = "DP-2"
---})
-
 require("windowrules")
-
-hl.window_rule({
-    name  = "suppress-maximize-events",
-    match = { class = ".*" },
-    suppress_event = "maximize",
-})
-
--- Fix some dragging issues with XWayland
-hl.window_rule({
-    name  = "fix-xwayland-drags",
-    match = {
-        class      = "^$",
-        title      = "^$",
-        xwayland   = true,
-        float      = true,
-        fullscreen = false,
-        pin        = false,
-    },
-
-    no_focus = true,
-})
-
--- Hyprland-run windowrule
-hl.window_rule({
-    name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
-    move  = "20 monitor_h-120",
-    float = true,
-})
-
--- Counter-Strike 2 Vulcan Fix. This allows Counter-Strike 2 to be ran at a 
--- different than native resolution/aspect ratio. I use this to play the game
--- with a 4:3 aspect ratio stretched onto a 16:9 display. 
--- This requires the hyprland plugin to be installed, see their documentation 
--- for more details.
-
--- Steam launch options:
--- SDL_VIDEO_DRIVER=wayland %command%
--- Go into game and set your desired resolution with "FULLSCREEN WINDOWED"
-function Setup_vkfix()
-    if hl.plugin.csgo_vulkan_fix ~= nil then
-        hl.plugin.csgo_vulkan_fix.vkfix_app({ app = "SDL Application", w = 1920, h = 1440 })
-        hl.config({
-            plugin = {
-                csgo_vulkan_fix = {
-                    fix_mouse = true
-                }
-            }
-        })
-    end
-end
+require("cs2fix")
 
 hl.config({
 	cursor = {
