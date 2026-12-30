@@ -10,8 +10,9 @@
 		"tray"
 	],
     "modules-center": [
-		"clock",
-		"clock#1"
+		"clock#1",
+		"clock#2",
+		"clock#3",
 	],
     "modules-right": [
 		"custom/gsettings",
@@ -69,14 +70,6 @@
 		"max-length": 25
 	},
 
-	"custom/metar": {
-		"format": "{text}",
-		"tooltip": true,
-		"exec": "$HOME/.config/waybar/metar_module/metar.sh KBNA",
-		"return-type": "json",
-		"on-click": "firefox https://www.windy.com/-Weather-radar-radar"
-	},
-
 	"custom/sunsetr": {
 		"format": " {text}K",
 		"tooltip": false,
@@ -87,8 +80,13 @@
 		"on-scroll-down": "$HOME/.config/waybar/sunsetr_module/decrease_temp.sh"
 	},
 
-    "clock": {
-        "format": "{:%A %b %d - %H:%M:%S}L",
+	"clock#1": {
+        "format": "{:%a %m-%d} - ",
+		"tooltip": false
+	},
+
+    "clock#2": {
+        "format": "{:%H:%M:%S}L",
 		"interval": 1,
 		"tooltip": true,
 		"tooltip-format": "<tt><small>{calendar}</small></tt>",
@@ -99,16 +97,16 @@
 			"on-scroll"     : 1,
 			"on-click-right": "mode",
 			"format": {
-				"months":     "<span color='#ffead3'><b>{}</b></span>",
-				"days":       "<span color='#ecc6d9'><b>{}</b></span>",
-				"weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
-				"weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
-				"today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+				"months":     "<span color='#d6deeb'><b>{}</b></span>",
+				"days":       "<span color='#d6deeb'><b>{}</b></span>",
+				"weeks":      "<span color='#7fdbca'><b>W{}</b></span>",
+				"weekdays":   "<span color='#ecc48d'><b>{}</b></span>",
+				"today":      "<span color='#ff5874'><b><u>{}</u></b></span>"
 			}
 		}
     },
 	
-	"clock#1": {
+	"clock#3": {
 		"timezone": "UTC",
         "format": " - {:%H:%M}Z",
 		"tooltip": false
